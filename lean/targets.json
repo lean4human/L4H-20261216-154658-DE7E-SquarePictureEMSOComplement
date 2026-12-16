@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d",
-      "source": {
-        "revision": "caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
-        "path": "README.md",
-        "sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
-        "authors": [
-          "Open Problem Garden (dberwanger)"
-        ],
-        "locator": "Open Problem Garden, node 37448, Discussion, complement",
-        "prior_credit": "The Garden reports this separation. The open-math-agents proof credited to dynamicwebpaige uses a universal witness on binary squares."
-      },
       "reading": {
         "en": {
           "statement": "On nonempty square pictures there exists an existential monadic second-order sentence whose complement no existential monadic second-order sentence defines.",
@@ -35,7 +23,43 @@
           "title": "方形图样上的存在单元二阶逻辑对补集不封闭",
           "value": "一次取补就可能超出存在单元二阶逻辑的表达能力。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One-cell pictures are included. The complement ranges over square pictures only, with no change of alphabet.",
+        "correspondence": {
+          "conclusion": "Some existential sentence p has the property that every existential q disagrees somewhere with the negation of p.",
+          "correspondence": "Level one consists of one existential tuple of sets over a first-order body. The disagreement condition negates equivalence to the complement on a square chosen after q. The desired language can be taken to be the negation of the external universal witness.",
+          "definitions": "A cell is a pair of finite indices. Two directed unit steps give the signature, together with letter predicates and equality. The first-order matrix uses negation, conjunction and existential cell binding. These give disjunction and universal binding by duality. Each outer block binds a finite tuple of unary predicates. Its Boolean index records the quantifier and flips after each block. Empty blocks allow padding. No free variables remain.",
+          "hypotheses": "The alphabet is finite and nonempty. Both sentences use the same alphabet, equality and the two directed successor relations. Take complements relative to all positive squares over this alphabet.",
+          "reviewer": "site-review-gzxTPy3Su8GAVbKoKv_IMuZsJbP9wC9v_43dLvTYfHw",
+          "scope": "The construction at the linked source gives mathematical evidence for this statement. The exported theorem states a separation at the first two levels and does not specify that its second witness is universal.",
+          "source_statement": "On nonempty square pictures there exists an existential monadic second-order sentence whose complement no existential monadic second-order sentence defines."
+        },
+        "dependencies": "Mathlib finite indices, indexed inductive syntax and structural recursion. Predicate assignments range over all subsets.",
+        "domains": "The alphabet is finite and nonempty. Both sentences use the same alphabet, equality and the two directed successor relations. Take complements relative to all positive squares over this alphabet.",
+        "evidence": {
+          "audit_sha256": "6156668e3f3c6b3306c4e919d1fb8d4a32bb483f442fc17f5c03375c2d1fc9b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "700ee5e59d365c7b875639b37e6c959eb1dccebf5573255b8ab1595ac8e55bca"
+        },
+        "nonvacuity": "Binary squares exist at every positive size. A one-cell square can have either letter. Both constant truth and constant falsehood are expressible.",
+        "preparer": "site-publication-caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+        "reviewer": "site-review-gzxTPy3Su8GAVbKoKv_IMuZsJbP9wC9v_43dLvTYfHw",
+        "source_sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
+        "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d"
+      },
+      "source": {
+        "authors": [
+          "Open Problem Garden (dberwanger)"
+        ],
+        "locator": "Open Problem Garden, node 37448, Discussion, complement",
+        "path": "README.md",
+        "prior_credit": "The Garden reports this separation. The open-math-agents proof credited to dynamicwebpaige uses a universal witness on binary squares.",
+        "revision": "caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+        "sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6"
+      },
+      "state": "ready",
+      "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d"
     }
   }
 }
