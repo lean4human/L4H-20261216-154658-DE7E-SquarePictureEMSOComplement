@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-154658-DE7E-SquarePictureEMSOComplement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d",
+      "source": {
+        "revision": "caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+        "path": "README.md",
+        "sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
+        "authors": [
+          "Open Problem Garden (dberwanger)"
+        ],
+        "locator": "Open Problem Garden, node 37448, Discussion, complement",
+        "prior_credit": "The Garden reports this separation. The open-math-agents proof credited to dynamicwebpaige uses a universal witness on binary squares."
+      },
+      "reading": {
+        "en": {
+          "statement": "On nonempty square pictures there exists an existential monadic second-order sentence whose complement no existential monadic second-order sentence defines.",
+          "title": "Failure of complement closure for existential MSO on squares",
+          "value": "Even one negation can take a square language outside existential MSO."
+        },
+        "zh": {
+          "statement": "存在一个存在单元二阶句子，使得它在非空方形图样上定义的语言的补集，无法由任何存在单元二阶句子定义。",
+          "title": "方形图样上的存在单元二阶逻辑对补集不封闭",
+          "value": "一次取补就可能超出存在单元二阶逻辑的表达能力。"
+        }
+      }
+    }
+  }
 }
