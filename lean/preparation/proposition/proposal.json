@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "square pictures",
+      "id": "domain",
+      "lean_fragment": "Image37448 n n a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "EMSO",
+      "id": "existential",
+      "lean_fragment": "∃ p : Sentence37448 a true 1 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not closed under complement",
+      "id": "complement",
+      "lean_fragment": "¬ (holds37448 P q Fin.elim0 ↔ ¬ holds37448 P p Fin.elim0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+  "reading": {
+    "en": {
+      "contribution": "Even one negation can take a square language outside existential MSO.",
+      "credit": "The Garden reports this separation. The open-math-agents proof credited to dynamicwebpaige uses a universal witness on binary squares.",
+      "motivation": "The known rectangular separation does not immediately give the result with equal sides. The quantifier type of the square witness matters.",
+      "statement": "On nonempty square pictures there exists an existential monadic second-order sentence whose complement no existential monadic second-order sentence defines.",
+      "title": "Failure of complement closure for existential MSO on squares"
+    },
+    "zh": {
+      "contribution": "一次取补就可能超出存在单元二阶逻辑的表达能力。",
+      "credit": "题库记载了这一分离结果。open-math-agents 署名 dynamicwebpaige 的证明在二元方形图样上使用了全称量词见证。",
+      "motivation": "一般矩形上的分离不能直接推出等边情形。方形见证的量词类型是关键。",
+      "statement": "存在一个存在单元二阶句子，使得它在非空方形图样上定义的语言的补集，无法由任何存在单元二阶句子定义。",
+      "title": "方形图样上的存在单元二阶逻辑对补集不封闭"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-154658-DE7E-SquarePictureEMSOComplement",
+  "review_scope": {
+    "boundary_cases": "One-cell pictures are included. The complement ranges over square pictures only, with no change of alphabet.",
+    "correspondence": {
+      "conclusion": "Some existential sentence p has the property that every existential q disagrees somewhere with the negation of p.",
+      "correspondence": "Level one consists of one existential tuple of sets over a first-order body. The disagreement condition negates equivalence to the complement on a square chosen after q. The desired language can be taken to be the negation of the external universal witness.",
+      "definitions": "A cell is a pair of finite indices. Two directed unit steps give the signature, together with letter predicates and equality. The first-order matrix uses negation, conjunction and existential cell binding. These give disjunction and universal binding by duality. Each outer block binds a finite tuple of unary predicates. Its Boolean index records the quantifier and flips after each block. Empty blocks allow padding. No free variables remain.",
+      "hypotheses": "The alphabet is finite and nonempty. Both sentences use the same alphabet, equality and the two directed successor relations. Take complements relative to all positive squares over this alphabet.",
+      "reviewer": "site-review-gzxTPy3Su8GAVbKoKv_IMuZsJbP9wC9v_43dLvTYfHw",
+      "scope": "The construction at the linked source gives mathematical evidence for this statement. The exported theorem states a separation at the first two levels and does not specify that its second witness is universal.",
+      "source_statement": "On nonempty square pictures there exists an existential monadic second-order sentence whose complement no existential monadic second-order sentence defines."
+    },
+    "dependencies": "Mathlib finite indices, indexed inductive syntax and structural recursion. Predicate assignments range over all subsets.",
+    "domains": "The alphabet is finite and nonempty. Both sentences use the same alphabet, equality and the two directed successor relations. Take complements relative to all positive squares over this alphabet.",
+    "nonvacuity": "Binary squares exist at every positive size. A one-cell square can have either letter. Both constant truth and constant falsehood are expressible.",
+    "preparer": "site-publication-caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+    "reviewer": "site-review-gzxTPy3Su8GAVbKoKv_IMuZsJbP9wC9v_43dLvTYfHw",
+    "source_sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
+    "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Open Problem Garden (dberwanger)"
+    ],
+    "locator": "Open Problem Garden, node 37448, Discussion, complement",
+    "path": "README.md",
+    "prior_credit": "The Garden reports this separation. The open-math-agents proof credited to dynamicwebpaige uses a universal witness on binary squares.",
+    "revision": "caa71e25bc0fd09cd4de1f01e84530a5ff736fcc",
+    "sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6"
+  },
+  "source_digest": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
+  "sources": {
+    "README.md": {
+      "sha256": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\nimport Mathlib.Data.List.Basic\n\nabbrev Cell37448 (h w : ℕ) := Fin h × Fin w\nabbrev Image37448 (h w a : ℕ) := Cell37448 h w → Fin a\nabbrev Shape37448 := ℕ → ℕ → Prop\n\n-- The two indices count the available set variables and cell variables.\ninductive Matrix37448 (a sets : ℕ) : ℕ → Type\n  | same {r} (i j : Fin r) : Matrix37448 a sets r\n  | right {r} (i j : Fin r) : Matrix37448 a sets r\n  | down {r} (i j : Fin r) : Matrix37448 a sets r\n  | ink {r} (i : Fin r) (letter : Fin a) : Matrix37448 a sets r\n  | marked {r} (i : Fin r) (predicate : Fin sets) : Matrix37448 a sets r\n  | neg {r} (p : Matrix37448 a sets r) : Matrix37448 a sets r\n  | conj {r} (p q : Matrix37448 a sets r) : Matrix37448 a sets r\n  | someCell {r} (p : Matrix37448 a sets (r+1)) : Matrix37448 a sets r\n\ndef interpret37448 {h w a sets : ℕ} (P : Image37448 h w a) (U : Fin sets → Set (Cell37448 h w)) :\n    {r : ℕ} → Matrix37448 a sets r → (Fin r → Cell37448 h w) → Prop\n  | _, .same i j, e => e i = e j\n  | _, .right i j, e => (e i).1 = (e j).1 ∧ (e i).2.val + 1 = (e j).2.val\n  | _, .down i j, e => (e i).2 = (e j).2 ∧ (e i).1.val + 1 = (e j).1.val\n  | _, .ink i c, e => P (e i) = c\n  | _, .marked i s, e => e i ∈ U s\n  | _, .neg p, e => ¬ interpret37448 P U p e\n  | _, .conj p q, e => interpret37448 P U p e ∧ interpret37448 P U q e\n  | _, .someCell p, e => ∃ x, interpret37448 P U p (Fin.cases x e)\n\n-- A prefix is a sequence of alternating monadic blocks. Block lengths can be zero.\ninductive Sentence37448 (a : ℕ) : Bool → ℕ → ℕ → Type\n  | body {b s} (p : Matrix37448 a s 0) : Sentence37448 a b 0 s\n  | block {b k s} (n : ℕ) (p : Sentence37448 a (!b) k (n+s)) : Sentence37448 a b (k+1) s\n\ndef holds37448 {h w a : ℕ} (P : Image37448 h w a) :\n    {b : Bool} → {k s : ℕ} → Sentence37448 a b k s → (Fin s → Set (Cell37448 h w)) → Prop\n  | _, _, _, .body p, U => interpret37448 P U p Fin.elim0\n  | b, _, _, .block n p, U =>\n      let test := fun V : Fin n → Set (Cell37448 h w) => holds37448 P p (Fin.addCases V U)\n      if b then ∃ V, test V else ∀ V, test V\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ, 0 < a ∧ ∃ p : Sentence37448 a true 1 0,\n    ∀ q : Sentence37448 a true 1 0, ∃ n : ℕ, 0 < n ∧\n      ∃ P : Image37448 n n a,\n        ¬ (holds37448 P q Fin.elim0 ↔ ¬ holds37448 P p Fin.elim0)",
+    "state": "preparing",
+    "target_digest": "e7644cbceea33a45de1d5bd0c292c42397f4a628d4f2424400f06a606c72042d"
+  },
+  "target_id": "proposition"
+}

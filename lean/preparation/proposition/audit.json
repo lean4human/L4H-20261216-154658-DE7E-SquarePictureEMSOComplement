@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "边长一没有后继边但仍有唯一格点。",
+      "clause": "domain",
+      "conclusion": "反例必须在正方形内部出现，排除仅矩形差异。",
+      "definitions": "格点的行列指标取相同大小以限制为正方形。",
+      "dependencies": "有限索引和着色函数共同决定所有字母谓词。",
+      "hypotheses": "两个句子在同一字母数及同一图样上求值。",
+      "nonvacuity": "任一正边长及非空字母表都能构造常色方形。",
+      "quantifiers": "反例句子确定后为每个候选选择正边长和着色。",
+      "scope_and_credit": "对应讨论的方形图样，补集不引入别的尺寸。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零宽存在块仍可表达一阶句子。",
+      "clause": "existential",
+      "conclusion": "需要一个存在单元二阶句子作不封闭的见证。",
+      "definitions": "单个存在量词块可以绑定任意有限个格点集合。",
+      "dependencies": "布尔方向真对应存在选择整个集合赋值族。",
+      "hypotheses": "量词块后的矩阵只允许一阶格点量化。",
+      "nonvacuity": "有限字母数二支持区分上下两半的着色。",
+      "quantifiers": "先固定字母数和一个句子，再遍历同层候选。",
+      "scope_and_credit": "保留讨论中的存在层，未改成任意二阶层。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两句在一个图样同真时就能否定补集等价。",
+      "clause": "complement",
+      "conclusion": "对等价式整体取反表达不存在统一补句。",
+      "definitions": "对原句真值先取反，再与候选真值比较。",
+      "dependencies": "用闭句真值对比，不要求任意语法上的否定可消去。",
+      "hypotheses": "补运算相对于同一字母表下的非空正方形类。",
+      "nonvacuity": "二元方形上下半相等的全称见证提供实质例子。",
+      "quantifiers": "每个同层候选至少在一个正方形上判断错误。",
+      "scope_and_credit": "已读固定证明中所选全称见证，公开声明仅为层分离。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "700ee5e59d365c7b875639b37e6c959eb1dccebf5573255b8ab1595ac8e55bca",
+  "repository": "lean4human/L4H-20261216-154658-DE7E-SquarePictureEMSOComplement",
+  "reviewer_operation": "site-review-gzxTPy3Su8GAVbKoKv_IMuZsJbP9wC9v_43dLvTYfHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "存在一个有限非空字母表和一个存在集合量词句子，使任何试图定义其补集的同层句子都会在某个正边长方形上失败。相同方形、着色及空环境参与两边求值，补集相对该字母表上的全部正方形取得。",
+  "source_digest": "a1660a40f74d19ad04ad6620478b44a8c08388f0d8b7e6785ce8a7630caa81c6",
+  "target_id": "proposition"
+}
